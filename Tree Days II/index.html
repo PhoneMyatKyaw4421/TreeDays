@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TREEDAYS</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="./css/style.css" rel="stylesheet"/>
+
+</head>
+<body>
+
+<!-- ══════════════════════════ LOGIN ══ -->
+<div id="login">
+  <div class="login-panel">
+    <div class="login-left">
+      <div class="login-logo">TREEDAYS</div>
+      <div class="login-tagline">Grow every day</div>
+      <canvas id="loginTreeCanvas" width="180" height="180" style="border-radius:16px;margin:8px 0;"></canvas>
+      <p class="login-blurb">Log your daily habits — breakfast, steps, sleep — and watch your tree thrive.</p>
+    </div>
+    <div class="login-right">
+      <div>
+        <h2>Welcome back</h2>
+        <p>Sign in to tend your tree</p>
+      </div>
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="usernameInput" placeholder="e.g. hana_k" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="passwordInput" placeholder="••••••••" />
+      </div>
+      <button class="btn-login" onclick="doLogin()">Sign in</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ DASHBOARD ══ -->
+<div id="dashboard">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-logo">TREEDAYS</div>
+      <div class="sidebar-brand-sub">Grow every day</div>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="sidebar-avatar">🌿</div>
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-name" id="sidebarName">—</div>
+        <div class="sidebar-user-pts" id="sidebarPts">240 pts</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <button class="nav-item active" data-page="home" onclick="switchPage('home',this)">
+        <span class="nav-icon">🏡</span><span class="nav-label">Home</span>
+      </button>
+
+      <div class="nav-section-label">Social</div>
+      <button class="nav-item" data-page="friends" onclick="switchPage('friends',this)">
+        <span class="nav-icon">👥</span><span class="nav-label">Friends</span>
+      </button>
+
+      <div class="nav-section-label">Tracking</div>
+      <button class="nav-item" data-page="calendar" onclick="switchPage('calendar',this)">
+        <span class="nav-icon">📅</span><span class="nav-label">Calendar</span>
+      </button>
+
+      <div class="nav-section-label">Store</div>
+      <button class="nav-item" data-page="shop" onclick="switchPage('shop',this)">
+        <span class="nav-icon">🌿</span><span class="nav-label">Plant Shop</span>
+      </button>
+
+      <div class="nav-section-label">Account</div>
+      <button class="nav-item" data-page="mypage" onclick="switchPage('mypage',this)">
+        <span class="nav-icon">🪴</span><span class="nav-label">My Page</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-tree">
+      <div class="sidebar-tree-inner">
+        <canvas id="miniTreeCanvas" width="44" height="44" style="border-radius:8px;flex-shrink:0;"></canvas>
+        <div class="sidebar-tree-data">
+          <div class="sidebar-tree-name" id="sidebarTreeName">Maple Sprout</div>
+          <div class="sidebar-tree-level" id="sidebarTreeLevel">Level 3 · Day 12</div>
+          <div class="sidebar-tree-bar"><div class="sidebar-tree-fill" id="sidebarTreeFill" style="width:68%"></div></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="topbar-title" id="topbarTitle">Home</div>
+      <div class="topbar-right">
+        <div class="pts-badge">
+          <span class="pts-badge-coin">🪙</span>
+          <span class="pts-badge-val" id="topbarPts">240</span>
+          <span class="pts-badge-label">points</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- ── HOME ── -->
+      <div id="page-home" class="page active">
+        <div class="home-grid">
+
+          <!-- Tree Hero (right column, spans 2 rows) -->
+          <div class="tree-hero-card">
+            <canvas id="treeCanvas"></canvas>
+            <div class="tree-hero-name" id="heroTreeName">Maple Sprout</div>
+            <div class="tree-hero-chips">
+              <div class="chip">Level <b id="heroLevel">3</b></div>
+              <div class="chip">Day <b id="heroDay">12</b></div>
+              <div class="chip">Mood <b id="heroMood">🌿 Happy</b></div>
+            </div>
+            <div class="tree-hero-progress">
+              <div class="progress-label">
+                <span>Growth</span><span id="heroPct">68%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="heroFill" style="width:68%"></div>
+              </div>
+            </div>
+            <div class="tree-hero-mood" id="heroSubtext">Keep going — 32% until next level!</div>
+          </div>
+
+          <!-- Stats -->
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-card-label">Total Points</div>
+              <div class="stat-card-value" id="statPts">240</div>
+              <div class="stat-card-sub">🪙 Lifetime earned</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-label">Days Logged</div>
+              <div class="stat-card-value" id="statDays">10</div>
+              <div class="stat-card-sub">📅 This month</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-label">Streak</div>
+              <div class="stat-card-value" id="statStreak">5</div>
+              <div class="stat-card-sub">🔥 Days in a row</div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="actions-card">
+            <div class="card-title">Today's Actions</div>
+            <div class="actions-grid">
+
+              <!-- Breakfast -->
+              <div class="action-block" id="block-breakfast">
+                <div class="action-block-header">
+                  <span class="action-emoji">🍳</span>
+                  <div>
+                    <div class="action-name">Breakfast</div>
+                    <div class="action-hint">What did you eat?</div>
+                  </div>
+                </div>
+                <textarea class="status-textarea" id="breakfastInput" placeholder="e.g. Oatmeal with berries…" rows="3"></textarea>
+                <div class="upload-row" onclick="showToast('📷 Image upload — coming soon')">📷 Add a photo</div>
+              </div>
+
+              <!-- Steps -->
+              <div class="action-block" id="block-steps">
+                <div class="action-block-header">
+                  <span class="action-emoji">👟</span>
+                  <div>
+                    <div class="action-name">Steps</div>
+                    <div class="action-hint">Daily step count</div>
+                  </div>
+                </div>
+                <div class="steps-row">
+                  <button class="step-adj" onclick="adjustSteps(-500)">−</button>
+                  <input class="step-input" type="number" id="stepsInput" value="3200" min="0" max="99999"/>
+                  <button class="step-adj" onclick="adjustSteps(500)">+</button>
+                </div>
+                <div style="font-size:11px;color:var(--muted)">5,000+ steps = full points</div>
+              </div>
+
+              <!-- Sleep -->
+              <div class="action-block" id="block-sleep">
+                <div class="action-block-header">
+                  <span class="action-emoji">🌙</span>
+                  <div>
+                    <div class="action-name">Sleep</div>
+                    <div class="action-hint">Did you sleep well?</div>
+                  </div>
+                </div>
+                <div class="toggle-row">
+                  <button class="toggle" id="sleepToggle" onclick="toggleSleep()"></button>
+                  <span class="toggle-label" id="sleepLabel">No</span>
+                </div>
+                <div style="font-size:11px;color:var(--muted)">+20 pts when on</div>
+              </div>
+
+              <button class="log-btn" onclick="logDay()">✅ Log Today's Habits</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── MY PAGE ── -->
+      <div id="page-mypage" class="page">
+        <div class="page-title">My Page</div>
+        <div class="page-sub">Your profile and tree selection</div>
+        <div class="mypage-grid">
+          <div>
+            <div class="profile-card">
+              <div class="profile-avatar">🌿</div>
+              <div class="profile-name" id="profileName">—</div>
+              <div class="profile-since">Member since June 2025</div>
+              <div class="profile-pts">
+                <span style="font-size:24px">🪙</span>
+                <div>
+                  <div class="profile-pts-val" id="profilePts">240</div>
+                  <div class="profile-pts-label">Total Points</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tree-select-card">
+            <div class="card-title">Choose your tree</div>
+            <div class="tree-grid" id="treeOptions">
+              <div class="tree-opt selected" data-tree="🌳" data-name="Maple" onclick="selectTree(this)">
+                <div class="tree-opt-icon">🌳</div><div class="tree-opt-name">Maple</div>
+              </div>
+              <div class="tree-opt" data-tree="🌲" data-name="Pine" onclick="selectTree(this)">
+                <div class="tree-opt-icon">🌲</div><div class="tree-opt-name">Pine</div>
+              </div>
+              <div class="tree-opt" data-tree="🌴" data-name="Palm" onclick="selectTree(this)">
+                <div class="tree-opt-icon">🌴</div><div class="tree-opt-name">Palm</div>
+              </div>
+              <div class="tree-opt" data-tree="🎋" data-name="Bamboo" onclick="selectTree(this)">
+                <div class="tree-opt-icon">🎋</div><div class="tree-opt-name">Bamboo</div>
+              </div>
+              <div class="tree-opt" data-tree="🌸" data-name="Cherry" onclick="selectTree(this)">
+                <div class="tree-opt-icon">🌸</div><div class="tree-opt-name">Cherry</div>
+              </div>
+              <div class="tree-opt" data-tree="🎄" data-name="Fir" onclick="selectTree(this)">
+                <div class="tree-opt-icon">🎄</div><div class="tree-opt-name">Fir</div>
+              </div>
+              <div class="tree-opt" data-tree="🪷" data-name="Lotus" onclick="selectTree(this)">
+                <div class="tree-opt-icon">🪷</div><div class="tree-opt-name">Lotus</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── FRIENDS ── -->
+      <div id="page-friends" class="page">
+        <div class="friends-header-row">
+          <div>
+            <div class="page-title">Friends</div>
+            <div class="page-sub" style="margin-bottom:0">Other users' trees & status</div>
+          </div>
+          <div class="live-badge"><span class="dot"></span> Live sync</div>
+        </div>
+        <div class="friends-grid">
+          <div class="friend-card">
+            <div class="friend-avatar" style="background:#E8F5E9">🌱</div>
+            <div class="friend-info">
+              <div class="friend-name">Hana K.</div>
+              <div class="friend-status">🍳 Logged oatmeal · 👟 5,420 steps · 🌙 Slept well</div>
+            </div>
+            <div class="friend-badge"><div class="friend-badge-tree">🌿</div><div class="friend-badge-pts">180 pts</div></div>
+          </div>
+          <div class="friend-card">
+            <div class="friend-avatar" style="background:#FFF3E0">🌻</div>
+            <div class="friend-info">
+              <div class="friend-name">Riku T.</div>
+              <div class="friend-status">👟 8,100 steps · 🌙 Slept well · 🍳 Skipped breakfast</div>
+            </div>
+            <div class="friend-badge"><div class="friend-badge-tree">🌳</div><div class="friend-badge-pts">310 pts</div></div>
+          </div>
+          <div class="friend-card">
+            <div class="friend-avatar" style="background:#F3E5F5">🌺</div>
+            <div class="friend-info">
+              <div class="friend-name">Mio S.</div>
+              <div class="friend-status">🍳 Smoothie bowl · 👟 3,200 steps · 🌙 Off</div>
+            </div>
+            <div class="friend-badge"><div class="friend-badge-tree">🌲</div><div class="friend-badge-pts">95 pts</div></div>
+          </div>
+          <div class="friend-card">
+            <div class="friend-avatar" style="background:#E0F7FA">🪴</div>
+            <div class="friend-info">
+              <div class="friend-name">Yuto N.</div>
+              <div class="friend-status">Nothing logged yet today</div>
+            </div>
+            <div class="friend-badge"><div class="friend-badge-tree">🌴</div><div class="friend-badge-pts">55 pts</div></div>
+          </div>
+          <div class="friend-card">
+            <div class="friend-avatar" style="background:#FCE4EC">🌷</div>
+            <div class="friend-info">
+              <div class="friend-name">Sora M.</div>
+              <div class="friend-status">🍳 Toast & eggs · 👟 11,200 steps 🔥</div>
+            </div>
+            <div class="friend-badge"><div class="friend-badge-tree">🌸</div><div class="friend-badge-pts">490 pts</div></div>
+          </div>
+          <div class="friend-card">
+            <div class="friend-avatar" style="background:#E8EAF6">🌾</div>
+            <div class="friend-info">
+              <div class="friend-name">Kai R.</div>
+              <div class="friend-status">🌙 Slept well · 👟 6,700 steps</div>
+            </div>
+            <div class="friend-badge"><div class="friend-badge-tree">🎋</div><div class="friend-badge-pts">225 pts</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CALENDAR ── -->
+      <div id="page-calendar" class="page">
+        <div class="page-title">Calendar</div>
+        <div class="page-sub">Your growth history</div>
+        <div class="calendar-layout">
+          <div class="cal-card">
+            <div class="cal-month-row">
+              <button class="cal-month-nav" onclick="changeMonth(-1)">‹</button>
+              <div class="cal-month-label" id="calLabel">June 2026</div>
+              <button class="cal-month-nav" onclick="changeMonth(1)">›</button>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+          <div class="cal-aside">
+            <div class="cal-info-card">
+              <div class="cal-info-tree" id="calTreeIcon">🌳</div>
+              <div class="cal-info-title" id="calTreeTitle">Maple Sprout</div>
+              <div class="cal-info-desc" id="calTreeDesc">Day 12 of growth. Keep logging to reach the next level!</div>
+            </div>
+            <div class="streak-card">
+              <div>
+                <div class="streak-label">🔥 Current Streak</div>
+                <div class="streak-val" id="calStreak">5</div>
+                <div style="font-size:12px;color:var(--muted);margin-top:2px">days in a row</div>
+              </div>
+              <span style="font-size:48px">🌿</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SHOP ── -->
+      <div id="page-shop" class="page">
+        <div class="page-title">Plant Shop</div>
+        <div class="page-sub">Exchange your points for new trees</div>
+        <div class="shop-top">
+          <div class="shop-stat">
+            <span class="shop-stat-icon">🪙</span>
+            <div><div class="shop-stat-val" id="shopPts">240</div><div class="shop-stat-label">Your Points</div></div>
+          </div>
+          <div class="shop-stat">
+            <span class="shop-stat-icon">🌳</span>
+            <div><div class="shop-stat-val" id="shopOwned">1</div><div class="shop-stat-label">Trees Owned</div></div>
+          </div>
+          <div class="shop-stat" style="background:var(--forest-lt)">
+            <span class="shop-stat-icon">✨</span>
+            <div><div class="shop-stat-val">6</div><div class="shop-stat-label">Available</div></div>
+          </div>
+        </div>
+        <div class="shop-grid" id="shopGrid"></div>
+      </div>
+
+    </div><!-- /page-content -->
+  </div><!-- /main -->
+</div><!-- /dashboard -->
+
+<div class="toast" id="toast"></div>
+
+
+
+
+<!-- THREE.JS 3D TREE -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="./js/script.js"></script>
+
+</body>
+</html>
